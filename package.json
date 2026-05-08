@@ -1,0 +1,60 @@
+{
+  "name": "chatbot-sicos",
+  "version": "1.0.0",
+  "description": "Chatbot web SICOS",
+  "main": "main.js",
+  "author": "Clara Ordoñez",
+  "license": "ISC",
+  "scripts": {
+    "start": "node app.js",
+    "electron": "electron .",
+    "cliente": "electron main-cliente.js",
+    "empleado": "electron main-empleado.js",
+    "build": "electron-builder",
+    "build-cliente": "electron-builder --config.extraMetadata.main=main-cliente.js",
+    "build-empleado": "electron-builder --config.extraMetadata.main=main-empleado.js"
+  },
+  "dependencies": {
+    "dotenv": "^17.4.2",
+    "ejs": "^3.1.10",
+    "express": "^4.22.1",
+    "express-session": "^1.19.0",
+    "multer": "^1.4.5-lts.1",
+    "socket.io": "^4.8.3",
+    "sqlite3": "^5.1.6"
+  },
+  "devDependencies": {
+    "@electron/rebuild": "^3.7.2",
+    "electron": "^28.2.0",
+    "electron-builder": "^24.13.3"
+  },
+  "build": {
+    "appId": "com.sicos.chatbot",
+    "productName": "SICOS Chatbot",
+    "files": [
+      "**/*",
+      "!dist/**"
+    ],
+    "extraResources": [
+      {
+        "from": "data.sqlite",
+        "to": "data.sqlite"
+      },
+      {
+        "from": "views",
+        "to": "views"
+      },
+      {
+        "from": "public",
+        "to": "public"
+      },
+      {
+        "from": "uploads",
+        "to": "uploads"
+      }
+    ],
+    "win": {
+      "target": "nsis"
+    }
+  }
+}
